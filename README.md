@@ -75,21 +75,6 @@ python -m src_clean.pipelines.train_final_slide_friction_grounding --prompt "Pre
 
 This command generates signals offline. It does not start the device interface. The inventory check covers ten local assets. The inference entry performs additional checks including the language model.
 
-## Hardware source
-
-- hardware/01_HapticLab_Qt_App contains main.py, the read-only monitor backend, piezo output, and the E1 and E2 study interfaces.
-- hardware/02_Touch_Cpp_Diagnostics contains the separate C++ diagnostics and bridge client.
-- hardware/haptic_models_local_e1 contains an isolated deployment worker and the source files named in its integrity manifest. Its fold-specific bundle is separate from the main training workspace.
-
-Use a separate Windows environment with the Qt application's requirements.txt. The native targets require CMake, a C++17 toolchain and the OpenHaptics SDK. Supply OH_SDK_BASE explicitly, including for signed subprojects that retain a historical default. For example, configure the read-only monitor from PowerShell with an installed SDK.
-
-~~~powershell
-cmake -S hardware/01_HapticLab_Qt_App -B build/monitor -A x64 "-DOH_SDK_BASE=$env:OH_SDK_BASE"
-cmake --build build/monitor --config Release
-~~~
-
-Device operation and formal study sessions require separate calibration, local settings, study bundles, drivers and native binaries. These materials and participant records are excluded. The CPU tests do not validate device operation.
-
 ## Additional comparison methods
 
 Run `python Chapter4_Recent_Baselines/macro.py` from the repository root for the adapted Heravi-DFT, AR and HNF comparisons. This runs training and evaluation across five material folds. The methods share a mechanical predictor and use distinct vibration models. The evaluation conditions include measured response descriptors. AR is applied to tapping as well as sliding. HNF uses a projection of the conditioning vector in place of image features.
