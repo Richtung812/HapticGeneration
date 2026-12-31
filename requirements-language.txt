@@ -1,0 +1,8 @@
+-r requirements.txt
+transformers>=4.51,<5
+huggingface_hub
+accelerate
+safetensors
+autoawq
+sentence-transformers
+scikit-learn

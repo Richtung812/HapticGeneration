@@ -1,0 +1,2 @@
+# Preserve byte identity for the frozen inference and hardware checks.
+* -text
